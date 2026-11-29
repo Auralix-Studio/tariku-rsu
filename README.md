@@ -5,8 +5,8 @@ Facultad (three.js, local en `vendor/`), el personaje animado y los videos del p
 
 ## En línea
 - https://rsu.aurx.pro (GitHub Pages, repositorio `Alexito-Hub/tariku-rsu`). Se arma con `python publicar.py`, que
-  copia esta carpeta a `../../tariku-rsu-web` con el promocional dentro y el documental desde YouTube
-  (enlace en `publicar.json`, campo `youtube`).
+  copia esta carpeta a `../../tariku-rsu-web` con el promocional y el documental desde YouTube
+  (enlaces en `publicar.json`).
 
 ## Presentar
 - Doble clic en `presentar.bat`: abre `http://localhost:8040/tariku-presentacion/` (necesita Python).
