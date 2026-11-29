@@ -1,0 +1,49 @@
+/* El personaje opina: insignia crema que sale abajo a la derecha y globo de diálogo (comentarios.js). */
+.opina { position: absolute; inset: 0; pointer-events: none; z-index: 80; }
+.opina .insignia { position: absolute; right: 110px; bottom: 110px; width: 250px; height: 250px; border-radius: 50%; background: var(--superficie);
+  border: 8px solid var(--acento); box-shadow: 0 26px 60px rgba(21,18,15,.35); overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+  transform: translateY(420px) rotate(25deg) scale(.6); transition: transform .55s cubic-bezier(.34, 1.56, .64, 1); }
+.opina .insignia .personaje { margin-bottom: -16px; }
+.opina .globo { position: absolute; right: 390px; bottom: 270px; max-width: 760px; padding: 24px 34px 28px; background: var(--superficie); color: var(--tinta);
+  border: 3px solid var(--tinta); box-shadow: 10px 12px 0 var(--acento); font: 700 44px/1.12 var(--texto); letter-spacing: -.01em;
+  transform-origin: right bottom; transform: scale(.4) rotate(-1.2deg); opacity: 0; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .25s; }
+.opina .globo small { display: block; font: 400 17px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acento); margin-bottom: 8px; }
+.opina .globo i { position: absolute; right: -30px; bottom: 26px; border-top: 18px solid transparent; border-bottom: 18px solid transparent; border-left: 30px solid var(--tinta); }
+.opina.ve .insignia { transform: none; animation: mece 1.6s ease-in-out .6s infinite; }
+.opina.ve .globo { opacity: 1; transform: rotate(-1.2deg); transition-delay: .12s; }
+.opina .globo.cambia { animation: cambia .35s cubic-bezier(.34, 1.56, .64, 1); }
+.opina.lado-izq .insignia { right: auto; left: 110px; }
+.opina.lado-izq .globo { right: auto; left: 390px; transform-origin: left bottom; }
+.opina.lado-izq .globo i { right: auto; left: -30px; border-left: 0; border-right: 30px solid var(--tinta); }
+.opina.ancla .insignia { display: none; }
+.opina.ancla .globo { right: var(--ax); bottom: var(--ay); }
+@keyframes mece { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@keyframes cambia { from { transform: scale(.9) rotate(1.5deg); } to { transform: rotate(-1.2deg); } }
+#aviso-opina { position: absolute; right: 70px; top: 100px; z-index: 96; font: 15px var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  background: var(--tinta); color: var(--sobre); padding: 10px 16px; opacity: 0; pointer-events: none; }
+#aviso-opina.va { animation: avisa 2.2s ease; }
+@keyframes avisa { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
+
+/* Falso final: créditos que se congelan con un rayón, "¿FIN?" y rebobinado VHS. */
+.falso { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.falso .fin { font: 400 64px var(--mono); letter-spacing: .4em; margin: 34px 0 60px; padding-left: .4em; color: var(--sobre); }
+.falso .fin u { text-decoration: none; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; transition: width .3s cubic-bezier(.34, 1.56, .64, 1); }
+.falso .creditos { font: 400 20px/2 var(--mono); letter-spacing: .14em; color: rgba(246,235,218,.55); text-transform: uppercase; }
+.lamina.on .falso { animation: creditos 14s linear both; }
+@keyframes creditos { from { transform: translateY(70px); } to { transform: translateY(-50px); } }
+.rayado .falso { animation-play-state: paused; }
+.rayado .falso .fin { color: #D0414C; animation: aparece .01s both, falla .45s steps(2) 1; }
+.rayado .falso .fin u { width: 1.1em; }
+.rayado .falso h1 { animation: falla .45s steps(2) 1; }
+@keyframes falla { 0% { translate: -18px 6px; text-shadow: -10px 0 #D0414C, 10px 0 rgba(120,200,220,.8); }
+  50% { translate: 14px -4px; text-shadow: 10px 0 #D0414C, -10px 0 rgba(120,200,220,.8); } 100% { translate: 0 0; text-shadow: none; } }
+.falso-destello { position: absolute; inset: 0; background: var(--sobre); opacity: 0; pointer-events: none; }
+.rayado .falso-destello { animation: destella .3s ease-out; }
+@keyframes destella { 0% { opacity: .5; } 100% { opacity: 0; } }
+.vhs { position: absolute; inset: 0; display: none; pointer-events: none; z-index: 85; }
+.rebobina .vhs { display: block; }
+.vhs b { position: absolute; left: 0; right: 0; top: 0; background: rgba(246,235,218,.18); animation: franja .5s linear infinite; }
+@keyframes franja { from { transform: translateY(-200px); } to { transform: translateY(1200px); } }
+.vhs span { position: absolute; left: 120px; top: 110px; font: 400 40px var(--mono); letter-spacing: .2em; color: var(--sobre); animation: parpadea .4s steps(1) infinite; }
+@keyframes parpadea { 50% { opacity: .5; } }
+.rebobina .falso { filter: blur(8px); translate: -500px 0; transition: filter 1.2s, translate 1.4s ease-in; }
