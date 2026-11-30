@@ -43,7 +43,7 @@
   .estr .ficha { height: 270px; }
   .estr .cod { font: 700 54px var(--mono); color: var(--acento); margin-bottom: 14px; }
   .oe { width: 300px; }
-  .oe .num { width: 76px; height: 76px; border-radius: 50%; background: var(--acento); color: var(--sobre); display: flex; align-items: center; justify-content: center; font: 700 30px var(--mono); margin-bottom: 18px; }
+  .oe .num { width: 76px; height: 76px; border-radius: 50%; background: var(--acento); color: var(--sobre); display: flex; align-items: center; justify-content: center; font: 700 24px var(--mono); margin-bottom: 18px; }
   .oe p { font-size: 22px; line-height: 1.34; }
   .oe small { display: block; margin-top: 12px; font: 15px var(--mono); letter-spacing: .12em; color: var(--tenue); }
   .parada { position: absolute; width: 230px; transform: translateX(-50%); text-align: center; }
@@ -87,9 +87,77 @@
   .gasto span { position: absolute; left: 6px; bottom: -34px; font: 15px var(--mono); color: var(--muro); white-space: nowrap; }
   .lista2 li { list-style: none; font-size: 24px; line-height: 1.38; padding: 12px 0 12px 30px; position: relative; border-top: 1px solid rgba(21,18,15,.18); }
   .lista2 li::before { content: ''; position: absolute; left: 0; top: 25px; width: 12px; height: 3px; background: var(--acento); }
-  .concl li { list-style: none; display: grid; grid-template-columns: 70px 1fr; padding: 18px 0; border-top: 1.5px solid rgba(21,18,15,.3); font-size: 28px; line-height: 1.32; }
+  .concl li { list-style: none; display: grid; grid-template-columns: 70px 1fr; padding: 13px 0; border-top: 1.5px solid rgba(21,18,15,.3); font-size: 23px; line-height: 1.3; }
   .concl li b { font: 700 24px var(--mono); color: var(--acento); }
   .oscura .concl li { border-color: rgba(246,235,218,.25); }
+  /* Cronograma interactivo */
+  .parada { cursor: pointer; }
+  .parada .p { position: relative; }
+  .parada:hover .p { transform: scale(1.2); }
+  .parada.actual .p::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 2px solid var(--acento); animation: anillo 1.6s ease-out infinite; }
+  @keyframes anillo { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+  .pista { position: absolute; left: 150px; top: 960px; font: 16px var(--mono); letter-spacing: .08em; color: var(--tenue); }
+  .pista b { color: var(--acento); font-weight: 400; }
+  .act-velo { position: absolute; inset: 0; background: rgba(21,18,15,.38); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 30; }
+  .act-panel { position: absolute; left: 110px; top: 96px; width: 1700px; height: 880px; z-index: 31; background: var(--superficie); border: 2px solid var(--tinta);
+    box-shadow: 18px 20px 0 rgba(21,18,15,.18); display: grid; grid-template-columns: 960px 1fr; gap: 46px; padding: 46px 52px 40px;
+    opacity: 0; transform: translateY(34px) scale(.97); pointer-events: none; transition: opacity .35s, transform .45s var(--salida); }
+  .con-ficha .act-velo { opacity: 1; pointer-events: auto; }
+  .con-ficha .act-panel { opacity: 1; transform: none; pointer-events: auto; }
+  .act-cab { display: flex; gap: 0; font: 17px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muro); }
+  .act-cab > * { padding: 6px 16px; border: 1.5px solid var(--tinta); margin-right: -1.5px; }
+  .act-cab b { background: var(--acento); color: var(--sobre); border-color: var(--acento); font-weight: 700; }
+  .act-texto h2 { font-size: 38px; line-height: 1.1; letter-spacing: -.015em; margin: 22px 0 18px; }
+  .act-panel h4 { font: 400 15px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acento); margin: 14px 0 6px; }
+  .act-obj { font-size: 20px; line-height: 1.38; }
+  .act-texto dl { display: grid; grid-template-columns: 136px 1fr; border-top: 1.5px solid var(--tinta); }
+  .act-texto dt { font: 700 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 11px 0; border-bottom: 1px solid rgba(21,18,15,.2); }
+  .act-texto dd { font-size: 18.5px; line-height: 1.36; padding: 9px 0; border-bottom: 1px solid rgba(21,18,15,.2); color: #2b2620; }
+  .act-evid { display: flex; flex-direction: column; min-height: 0; }
+  .act-fotos { flex: 1; min-height: 0; display: grid; gap: 14px; margin-top: 6px; }
+  .act-fotos.n2 { grid-template-columns: 1fr 1fr; }
+  .act-fotos.n3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .act-fotos.n3 img:first-child { grid-row: span 2; }
+  .act-fotos.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .act-fotos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border: 1.5px solid var(--tinta); background: #fff; }
+  .act-fotos.n1 img, .act-fotos.contiene img { object-fit: contain; }
+  .con-ficha .opina { opacity: 0 !important; pointer-events: none; }
+  .act-pie { font: 14px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tenue); margin-top: 12px; }
+  .act-cerrar { position: absolute; right: 18px; top: 12px; width: 48px; height: 48px; border: 0; background: none; font: 40px/1 var(--sans, sans-serif); color: var(--tinta); cursor: pointer; }
+  .act-ayuda { position: absolute; right: 52px; bottom: 14px; font: 14px var(--mono); letter-spacing: .08em; color: var(--tenue); }
+  /* Evidencias */
+  .evid { position: absolute; left: 150px; top: 330px; width: 1620px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px 20px; }
+  .evid figure { background: var(--superficie); border: 1.5px solid var(--tinta); padding: 8px 8px 0; box-shadow: 8px 10px 0 rgba(21,18,15,.1); }
+  .evid img { display: block; width: 100%; height: 196px; object-fit: cover; }
+  .evid figcaption { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 8px 2px 10px; }
+  .evid figcaption b { font: 700 20px var(--mono); color: var(--acento); }
+  .evid figcaption span { font-size: 18px; font-weight: 700; line-height: 1.1; }
+  .evid figcaption small { grid-column: 2; font: 13px var(--mono); letter-spacing: .08em; color: var(--tenue); text-transform: uppercase; }
+  /* Tablas */
+  .tabla { width: 100%; border-collapse: collapse; }
+  .tabla th { font: 400 15px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acento); text-align: left; padding: 8px 14px; border-bottom: 2px solid var(--tinta); }
+  .tabla td { font-size: 21px; line-height: 1.3; padding: 9px 14px; border-bottom: 1px solid rgba(21,18,15,.2); vertical-align: top; }
+  .tabla td.n { font: 700 19px var(--mono); color: var(--acento); width: 60px; }
+  .tabla td.m { font: 700 21px var(--mono); text-align: right; white-space: nowrap; }
+  .tabla tr.total td { border-top: 2px solid var(--tinta); border-bottom: 0; font-weight: 700; font-size: 24px; }
+  .barra-g { height: 14px; background: var(--muro); transform-origin: left; transform: scaleX(0); margin-top: 7px; }
+  .barra-g.g { background: var(--acento); }
+  .on .barra-g { animation: crece .9s var(--salida) forwards; animation-delay: calc(var(--d, 0) * 1ms); }
+  .chips2 span { display: inline-block; border: 1.5px solid var(--tinta); padding: 8px 16px; font-size: 21px; margin: 0 8px 10px 0; background: var(--superficie); }
+  .chips2 span.r { background: var(--acento); color: var(--sobre); border-color: var(--acento); }
+  .persona { display: grid; grid-template-columns: 52px 1fr; align-items: baseline; padding: 11px 0; border-bottom: 1px solid rgba(21,18,15,.2); font-size: 25px; }
+  .persona b { font: 700 18px var(--mono); color: var(--acento); }
+  .aspecto { border: 1.5px solid var(--tinta); background: var(--superficie); padding: 22px 24px; box-shadow: 10px 12px 0 rgba(21,18,15,.1); }
+  .aspecto .escala { display: flex; gap: 6px; margin: 14px 0 10px; }
+  .aspecto .escala i { flex: 1; height: 16px; border: 1.5px solid var(--tinta); }
+  .aspecto .escala i.al { background: var(--acento); border-color: var(--acento); }
+  .aspecto h3 { font-size: 27px; line-height: 1.15; }
+  .aspecto p { font: 14px var(--mono); letter-spacing: .06em; color: var(--tenue); text-transform: uppercase; }
+  .qr-grande { width: 420px; height: 420px; padding: 30px; background: var(--superficie); border: 2px solid var(--tinta); position: relative; box-shadow: 16px 18px 0 rgba(21,18,15,.14); }
+  .qr-grande::before, .qr-grande::after { content: ''; position: absolute; width: 60px; height: 60px; border: 5px solid var(--acento); }
+  .qr-grande::before { left: -16px; top: -16px; border-right: 0; border-bottom: 0; }
+  .qr-grande::after { right: -16px; bottom: -16px; border-left: 0; border-top: 0; }
+  .qr-grande svg { display: block; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
@@ -123,9 +191,9 @@
   </section>
 
   <!-- 02 PROBLEMA -->
-  <section class="lamina" data-nombre="Problema" data-comenta="c1" data-comenta-en="2600">
+  <section class="lamina" data-nombre="Problemática" data-comenta="c1" data-comenta-en="2600">
     <div style="position:absolute;left:150px;top:170px;width:880px">
-      <div class="rotulo a-sube">01 · El problema</div>
+      <div class="rotulo a-sube">01 · Problemática</div>
       <h1 class="titulo" style="margin:22px 0 30px" data-palabras="150">¿Dónde queda <span class="acento" style="white-space:nowrap">H-301?</span></h1>
       <p class="parrafo a-sube" style="--d:700;max-width:820px">Dificultades de orientación y localización autónoma de ambientes académicos y administrativos por parte de estudiantes ingresantes y visitantes de la Facultad de Ingeniería de la UPLA.</p>
     </div>
@@ -168,10 +236,27 @@
     <div class="personaje a-sube" data-pose="quieto" data-alto="260" style="--d:1600;position:absolute;left:1590px;top:700px"></div>
   </section>
 
+  <!-- JUSTIFICACIÓN -->
+  <section class="lamina" data-nombre="Justificación">
+    <div style="position:absolute;left:150px;top:150px;width:1000px">
+      <div class="rotulo a-sube">03 · Justificación</div>
+      <h1 class="titulo m" style="margin:16px 0 22px" data-palabras="150">Saber el código no basta para llegar.</h1>
+      <p class="parrafo a-sube" style="--d:500;font-size:26px;max-width:980px">Reconocer pabellones, pisos, aulas, laboratorios y accesos permite desplazarse entre clases con autonomía. Cuando esas referencias aún no son familiares aparecen dudas sobre el destino, el recorrido y desplazamientos innecesarios. Esa adaptación inicial justificó la intervención.</p>
+    </div>
+    <figure class="foto a-escala" style="--d:600;left:1290px;top:120px;width:480px;height:400px;rotate:2deg"><img src="media/act/a01-1.jpg" alt=""><figcaption>Mapeo · 29 sep</figcaption></figure>
+    <div style="position:absolute;left:150px;top:600px;width:1620px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
+      <div class="ficha a-sube" style="--d:800"><h4>Necesidad social</h4><p style="font-size:21px">Ingresantes y visitantes que deben ubicar ambientes en una Facultad que todavía no conocen.</p></div>
+      <div class="ficha a-sube" style="--d:950"><h4>Utilidad</h4><p style="font-size:21px">Desplazamientos más claros y oportunos, más autonomía y menos recorridos innecesarios. Complementa la señalización y la orientación presencial.</p></div>
+      <div class="ficha a-sube" style="--d:1100"><h4>Marco RSU · ISO 26000</h4><p style="font-size:21px">Respeto a los intereses de las partes interesadas y participación activa de la comunidad: escuchar a los ingresantes antes de priorizar.</p></div>
+      <div class="ficha a-sube" style="--d:1250"><h4>Aprendizaje-servicio</h4><p style="font-size:21px">Aprendizaje basado en proyectos: Ingeniería de Sistemas y Computación aplicada a una necesidad de la comunidad universitaria.</p></div>
+    </div>
+    <p class="a-aparece mono" style="--d:1500;position:absolute;left:150px;top:940px;font-size:16px;letter-spacing:.06em;color:var(--tenue)">Alcance: Facultad de Ingeniería de la UPLA, sede Huancayo · solo información autorizada y verificada en campo.</p>
+  </section>
+
   <!-- 04 DIAGNÓSTICO -->
   <section class="lamina" data-nombre="Diagnóstico">
     <div style="position:absolute;left:150px;top:170px;width:700px">
-      <div class="rotulo a-sube">03 · Diagnóstico · 2 oct 2026</div>
+      <div class="rotulo a-sube">04 · Diagnóstico · 2 oct 2026</div>
       <div style="display:flex;align-items:baseline;gap:24px;margin:26px 0 6px" class="a-sube">
         <div class="cifra" style="font-size:190px;color:var(--acento)" data-cuenta="30">30</div>
         <div style="font-size:40px;font-weight:700;line-height:1.1">estudiantes de<br>primer ciclo</div>
@@ -203,7 +288,7 @@
   <!-- 05 FODA -->
   <section class="lamina" data-nombre="FODA" data-comenta="c2" data-comenta-en="3000">
     <div style="position:absolute;left:150px;top:150px">
-      <div class="rotulo a-sube">04 · FODA</div>
+      <div class="rotulo a-sube">05 · FODA</div>
       <h1 class="titulo m" style="margin-top:16px" data-palabras="150">20 factores, cuatro miradas.</h1>
     </div>
     <div class="foda">
@@ -221,7 +306,7 @@
   <!-- 06 ESTRATEGIAS -->
   <section class="lamina" data-nombre="Estrategias">
     <div style="position:absolute;left:150px;top:150px">
-      <div class="rotulo a-sube">04 · Estrategias derivadas</div>
+      <div class="rotulo a-sube">05 · Estrategias derivadas</div>
       <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Ocho estrategias que guiaron el diseño.</h1>
     </div>
     <div class="estr">
@@ -239,10 +324,10 @@
   <!-- 07 OBJETIVOS -->
   <section class="lamina" data-nombre="Objetivos">
     <div style="position:absolute;left:150px;top:150px;width:1620px">
-      <div class="rotulo a-sube">05 · Objetivos</div>
-      <div class="ficha a-sube" style="--d:200;margin-top:22px;padding:30px 40px;border-width:2px">
+      <div class="rotulo a-sube">06 · Objetivo general y objetivos específicos</div>
+      <div class="ficha a-sube" style="--d:200;margin-top:22px;padding:26px 40px;border-width:2px">
         <h4>Objetivo general</h4>
-        <p style="font-size:31px">Desarrollar y evaluar un prototipo móvil de orientación universitaria que contribuya a la localización <b>autónoma y oportuna</b> de aulas, laboratorios y pabellones por parte de los estudiantes del primer ciclo de la Facultad de Ingeniería de la UPLA, sede Huancayo.</p>
+        <p style="font-size:28px">Desarrollar y evaluar un prototipo móvil de orientación universitaria que contribuya a la localización <b>autónoma y oportuna</b> de aulas, laboratorios y pabellones por parte de los estudiantes del primer ciclo de la Facultad de Ingeniería de la UPLA, sede Huancayo, a partir de sus necesidades de orientación y de rutas verificadas.</p>
       </div>
     </div>
     <svg width="1920" height="1080" style="position:absolute;inset:0;pointer-events:none">
@@ -254,19 +339,19 @@
         <path class="trazo" style="--d:600" pathLength="1" d="M 1620 600 L 1620 470 L 960 470"/>
       </g>
     </svg>
-    <div class="oe a-sube" style="--d:900;position:absolute;left:150px;top:560px"><div class="num" style="margin-left:112px">1</div><p><b>Diagnosticar</b> las necesidades de 30 estudiantes con encuesta, ficha de acceso tecnológico y prueba inicial.</p><small>SESIÓN 2</small></div>
-    <div class="oe a-sube" style="--d:1000;position:absolute;left:480px;top:560px"><div class="num" style="margin-left:112px">2</div><p><b>Analizar</b> los 20 factores del FODA y priorizar problemas con evidencia identificable.</p><small>SESIONES 2 Y 3</small></div>
-    <div class="oe a-sube" style="--d:1100;position:absolute;left:810px;top:560px"><div class="num" style="margin-left:112px">3</div><p><b>Organizar</b> un catálogo de ambientes y rutas con código, pabellón, piso, origen y destino.</p><small>SESIONES 1, 6 Y 7</small></div>
-    <div class="oe a-sube" style="--d:1200;position:absolute;left:1140px;top:560px"><div class="num" style="margin-left:112px">4</div><p><b>Diseñar y probar</b> la búsqueda por código y orientar a los beneficiarios en su uso.</p><small>SESIONES 4, 5, 7, 9 Y 11</small></div>
-    <div class="oe a-sube" style="--d:1300;position:absolute;left:1470px;top:560px"><div class="num" style="margin-left:112px">5</div><p><b>Evaluar</b> localización, autonomía, tiempo y satisfacción con al menos 24 parejas válidas.</p><small>SESIONES 8, 10 Y 12</small></div>
+    <div class="oe a-sube" style="--d:900;position:absolute;left:150px;top:560px"><div class="num" style="margin-left:112px">OE1</div><p style="font-size:20px"><b>Diagnosticar</b> las necesidades de orientación de 30 estudiantes, mediante una encuesta de 24 ítems, una ficha de acceso tecnológico y una prueba inicial de localización.</p><small>SESIÓN 2</small></div>
+    <div class="oe a-sube" style="--d:1000;position:absolute;left:480px;top:560px"><div class="num" style="margin-left:112px">OE2</div><p style="font-size:20px"><b>Analizar</b> los 20 factores del FODA, diferenciar las capacidades de los beneficiarios de las condiciones del entorno y priorizar problemas con evidencia identificable.</p><small>SESIONES 2 Y 3</small></div>
+    <div class="oe a-sube" style="--d:1100;position:absolute;left:810px;top:560px"><div class="num" style="margin-left:112px">OE3</div><p style="font-size:20px"><b>Organizar</b> un catálogo de ambientes y seis rutas fotográficas que permitan identificar código, pabellón, piso, origen y destino.</p><small>SESIONES 1, 6 Y 7</small></div>
+    <div class="oe a-sube" style="--d:1200;position:absolute;left:1140px;top:560px"><div class="num" style="margin-left:112px">OE4</div><p style="font-size:20px"><b>Diseñar y probar</b> un prototipo de búsqueda por código, y orientar a los beneficiarios en su uso para mejorar la autonomía y reducir desvíos.</p><small>SESIONES 4, 5, 7, 9 Y 11</small></div>
+    <div class="oe a-sube" style="--d:1300;position:absolute;left:1470px;top:560px"><div class="num" style="margin-left:112px">OE5</div><p style="font-size:20px"><b>Evaluar</b> los cambios en localización, autonomía, tiempo, dificultades declaradas y satisfacción, con al menos 24 parejas válidas entre inicio y cierre.</p><small>SESIONES 8, 10 Y 12</small></div>
   </section>
 
   <!-- 08 CRONOGRAMA -->
-  <section class="lamina" data-nombre="Cronograma" data-comenta="c3" data-comenta-en="11200">
+  <section class="lamina" data-nombre="Cronograma" data-cronograma data-comenta="c3" data-comenta-en="2300">
     <div style="position:absolute;left:150px;top:150px;width:1100px">
-      <div class="rotulo a-sube">06 · Metodología y cronograma</div>
+      <div class="rotulo a-sube">07 · Metodología y cronograma</div>
       <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Doce sesiones, del mapeo a la presentación.</h1>
-      <p class="parrafo a-sube" style="--d:500;font-size:25px;margin-top:14px">Aprendizaje basado en proyectos y aprendizaje-servicio.</p>
+      <p class="parrafo a-sube" style="--d:500;font-size:25px;margin-top:14px">Aprendizaje basado en proyectos y aprendizaje-servicio. Cada sesión: inicio, desarrollo y cierre.</p>
     </div>
     <div class="a-sube" style="--d:600;position:absolute;right:150px;top:170px;text-align:right">
       <div class="cifra" style="font-size:84px">S/ <span data-cuenta="355" style="--d:800">355</span></div>
@@ -288,13 +373,120 @@
     <div class="parada a-aparece" style="--d:1420;left:814px;top:833px"><div class="p"></div><div class="f">26 NOV</div><div class="n">Encuesta final</div><div class="c">3 h · S/ 25</div></div>
     <div class="parada a-aparece" style="--d:1500;left:522px;top:833px"><div class="p"></div><div class="f">27 NOV</div><div class="n">Video y guía</div><div class="c">1 día · S/ 30</div></div>
     <div class="parada a-aparece" style="--d:1580;left:230px;top:833px"><div class="p"></div><div class="f">30 NOV</div><div class="n">Prueba final</div><div class="c">3 h · S/ 15</div></div>
-    <div class="personaje" data-ruta="#rutaCrono" data-paradas=".parada" data-dur="9000" data-retraso="1700" data-alto="110" style="position:absolute;left:0;top:0"></div>
+    <div class="personaje crono" data-pose="quieto" data-alto="96" style="position:absolute;left:0;top:0;z-index:5"></div>
+    <div class="pista a-aparece" style="--d:1800"><b>→</b> abre la sesión donde llega el personaje · <b>→</b> otra vez sigue a la próxima · clic en una sesión para ir directo</div>
+    <div class="act-velo"></div>
+    <div class="act-panel" role="dialog" aria-label="Detalle de la actividad"></div>
+  </section>
+
+  <!-- EVIDENCIAS -->
+  <section class="lamina" data-nombre="Evidencias">
+    <div style="position:absolute;left:150px;top:150px;width:1620px">
+      <div class="rotulo a-sube">08 · Evidencias de cada actividad</div>
+      <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Doce sesiones, doce registros.</h1>
+    </div>
+    <div class="evid">
+      <figure class="a-sube" style="--d:400"><img src="media/act/a01-1.jpg" alt=""><figcaption><b>01</b><span>Mapeo</span><small>29 sep</small></figcaption></figure>
+      <figure class="a-sube" style="--d:470"><img src="media/act/a02-1.jpg" alt=""><figcaption><b>02</b><span>Encuesta inicial</span><small>2 oct</small></figcaption></figure>
+      <figure class="a-sube" style="--d:540"><img src="media/act/a03-3.jpg" alt=""><figcaption><b>03</b><span>Roles e identidad</span><small>6 oct</small></figcaption></figure>
+      <figure class="a-sube" style="--d:610"><img src="media/act/a04-2.jpg" alt=""><figcaption><b>04</b><span>Prototipo</span><small>13 oct</small></figcaption></figure>
+      <figure class="a-sube" style="--d:680"><img src="media/act/a05-1.jpg" alt=""><figcaption><b>05</b><span>Interfaz en Figma</span><small>20 oct</small></figcaption></figure>
+      <figure class="a-sube" style="--d:750"><img src="media/act/a06-1.jpg" alt=""><figcaption><b>06</b><span>Herramientas</span><small>27 nov</small></figcaption></figure>
+      <figure class="a-sube" style="--d:820"><img src="media/act/a07-3.jpg" alt=""><figcaption><b>07</b><span>Desarrollo inicial</span><small>3–17 nov</small></figcaption></figure>
+      <figure class="a-sube" style="--d:890"><img src="media/act/a08-2.jpg" alt=""><figcaption><b>08</b><span>Valoración</span><small>17 nov</small></figcaption></figure>
+      <figure class="a-sube" style="--d:960"><img src="media/act/a09-3.jpg" alt=""><figcaption><b>09</b><span>Desarrollo final</span><small>18–26 nov</small></figcaption></figure>
+      <figure class="a-sube" style="--d:1030"><img src="media/act/a10-2.jpg" alt=""><figcaption><b>10</b><span>Encuesta final</span><small>26 nov</small></figcaption></figure>
+      <figure class="a-sube" style="--d:1100"><img src="media/act/a11-2.jpg" alt=""><figcaption><b>11</b><span>Video y guía</span><small>27 nov</small></figcaption></figure>
+      <figure class="a-sube" style="--d:1170"><img src="media/act/a12-4.jpg" alt=""><figcaption><b>12</b><span>Prueba final</span><small>30 nov</small></figcaption></figure>
+    </div>
+    <p class="a-aparece mono" style="--d:1400;position:absolute;left:150px;top:950px;font-size:16px;letter-spacing:.06em;color:var(--tenue)">37 fotografías y capturas en el informe final, apartado VII · el detalle de cada sesión está en el cronograma.</p>
+  </section>
+
+  <!-- RECURSOS HUMANOS -->
+  <section class="lamina" data-nombre="Recursos humanos">
+    <div style="position:absolute;left:150px;top:150px;width:760px">
+      <div class="rotulo a-sube">09 · Recursos humanos</div>
+      <h1 class="titulo m" style="margin:16px 0 26px" data-palabras="150">Siete integrantes, una docente.</h1>
+      <div class="rotulo a-sube" style="--d:400;font-size:16px;color:var(--tenue);margin-bottom:4px">Equipo ejecutor · Ingeniería de Sistemas y Computación · IV ciclo</div>
+      <div class="persona a-izq" style="--d:500"><b>01</b>Carbajal Fierro, Jeison Harold</div>
+      <div class="persona a-izq" style="--d:560"><b>02</b>Cerrón Villar, Maricielo Sarai</div>
+      <div class="persona a-izq" style="--d:620"><b>03</b>Dianderas Esteban, Carlos</div>
+      <div class="persona a-izq" style="--d:680"><b>04</b>Esteban Cancho, Danilson</div>
+      <div class="persona a-izq" style="--d:740"><b>05</b>Portocarrero Acuña, Miguel</div>
+      <div class="persona a-izq" style="--d:800"><b>06</b>Vega Muñoz, Jhonstyn Yeray</div>
+      <div class="persona a-izq" style="--d:860"><b>07</b>Villogas Gaspar, Alessandro</div>
+    </div>
+    <div style="position:absolute;left:1000px;top:200px;width:770px;display:flex;flex-direction:column;gap:22px">
+      <div class="ficha a-sube" style="--d:700"><h4>Docente responsable</h4><p style="font-size:24px"><b>Mg. Sarita Yudith Pascual Fernández</b>. Revisión de avance el 27 de octubre y presentación final en la sesión 12.</p></div>
+      <div class="ficha a-sube" style="--d:850"><h4>Trabajo del equipo</h4><p style="font-size:22px">Mapeo, encuestas, diseño, programación, pruebas y materiales de orientación. Doce sesiones completadas y seis informes entregados en las fechas programadas.</p></div>
+      <div class="ficha a-sube" style="--d:1000"><h4>Beneficiarios que participaron</h4><p style="font-size:22px">30 estudiantes de primer ciclo en la encuesta inicial. Estudiantes de primer ciclo en la valoración, la encuesta final y la prueba final.</p></div>
+    </div>
+    <figure class="foto a-escala" style="--d:1200;left:1000px;top:760px;width:360px;height:220px;rotate:-1.5deg"><img src="media/act/a03-3.jpg" alt=""><figcaption>Sesión 3 · roles</figcaption></figure>
+    <figure class="foto a-escala" style="--d:1300;left:1400px;top:770px;width:360px;height:220px;rotate:1.5deg"><img src="media/act/a09-3.jpg" alt=""><figcaption>Sesión 9 · pruebas</figcaption></figure>
+  </section>
+
+  <!-- RECURSOS MATERIALES -->
+  <section class="lamina" data-nombre="Recursos materiales">
+    <div style="position:absolute;left:150px;top:150px">
+      <div class="rotulo a-sube">10 · Recursos materiales y tecnológicos</div>
+      <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Del cuaderno de campo al APK.</h1>
+    </div>
+    <div style="position:absolute;left:150px;top:350px;width:760px">
+      <h3 class="a-sube" style="--d:400;font-size:34px;margin-bottom:16px">Materiales</h3>
+      <div class="chips2 a-sube" style="--d:500">
+        <span class="r">Planos de evacuación de la Facultad</span><span>Fichas de registro</span><span>Cuaderno y lapiceros</span><span>Pizarra y plumones</span>
+        <span>Hojas bond y bosquejos</span><span>Hojas reciclables</span><span>Impresiones a color</span><span class="r">Cuestionarios</span>
+        <span>Fichas de observación y recorrido</span><span>Caramelos de limón para los participantes</span>
+      </div>
+      <h3 class="a-sube" style="--d:700;font-size:34px;margin:30px 0 16px">Equipos</h3>
+      <div class="chips2 a-sube" style="--d:800">
+        <span>Celulares con cámara</span><span class="r">Celulares Android de prueba</span><span>Computadoras</span><span>Conexión a internet</span>
+      </div>
+    </div>
+    <div style="position:absolute;left:1010px;top:350px;width:760px">
+      <h3 class="a-sube" style="--d:600;font-size:34px;margin-bottom:16px">Tecnológicos</h3>
+      <div class="chips2 a-sube" style="--d:700">
+        <span class="r">Figma Design y Figma Pro</span><span class="r">Flutter y Dart</span><span>MapLibre GL</span><span>Geolocator</span><span>Riverpod</span>
+        <span>GoRouter</span><span>OpenFreeMap</span><span>Gradle</span><span>Pruebas unitarias</span><span>Claude para vectorizar los planos</span>
+        <span>Servicios en la nube</span><span>Repositorio y carpeta compartida</span><span>Hoja de cálculo</span><span>Grabación de pantalla y editor de video</span>
+      </div>
+      <figure class="foto a-escala" style="--d:1000;position:relative;display:block;margin-top:26px;width:420px;height:230px;rotate:1.5deg"><img src="media/act/a06-1.jpg" alt="" style="object-fit:contain;background:#fff"><figcaption>Sesión 6 · herramientas</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- FINANCIAMIENTO -->
+  <section class="lamina" data-nombre="Financiamiento" data-comenta="c6" data-comenta-en="3200">
+    <div style="position:absolute;left:150px;top:130px;width:560px">
+      <div class="rotulo a-sube">11 · Financiamiento</div>
+      <div class="cifra a-sube" style="--d:200;font-size:112px;margin-top:22px;white-space:nowrap">S/ <span data-cuenta="355" style="--d:300">355</span>,00</div>
+      <div class="cifraet a-sube" style="--d:300">Presupuesto total · doce actividades</div>
+      <p class="parrafo a-sube" style="--d:500;font-size:23px;margin-top:30px">Autofinanciado por el equipo. Los importes son los que figuran en la ficha de cada actividad; los registros de gastos y sus comprobantes sustentan el desembolso.</p>
+      <div class="ficha a-sube" style="--d:700;margin-top:30px"><h4>Mayor partida</h4><p style="font-size:22px">Herramientas tecnológicas (S/ 150) y diseño en Figma (S/ 45): el 55 % del total.</p></div>
+    </div>
+    <div style="position:absolute;left:800px;top:130px;width:970px">
+      <table class="tabla">
+        <tr><th>Ses.</th><th>Actividad</th><th></th><th style="text-align:right">S/</th></tr>
+          <tr class="a-izq" style="--d:400"><td class="n">01</td><td>Mapeo de la Facultad de Ingeniería</td><td style="width:330px"><div class="barra-g" style="width:3.3%;--d:600"></div></td><td class="m">5,00</td></tr>
+          <tr class="a-izq" style="--d:460"><td class="n">02</td><td>Encuesta inicial sobre la propuesta</td><td style="width:330px"><div class="barra-g" style="width:13.3%;--d:660"></div></td><td class="m">20,00</td></tr>
+          <tr class="a-izq" style="--d:520"><td class="n">03</td><td>Definición de roles, funciones e identidad</td><td style="width:330px"><div class="barra-g" style="width:6.7%;--d:720"></div></td><td class="m">10,00</td></tr>
+          <tr class="a-izq" style="--d:580"><td class="n">04</td><td>Selección del prototipo de orientación</td><td style="width:330px"><div class="barra-g" style="width:6.7%;--d:780"></div></td><td class="m">10,00</td></tr>
+          <tr class="a-izq" style="--d:640"><td class="n">05</td><td>Diseño de la interfaz en Figma</td><td style="width:330px"><div class="barra-g g" style="width:30.0%;--d:840"></div></td><td class="m">45,00</td></tr>
+          <tr class="a-izq" style="--d:700"><td class="n">06</td><td>Adquisición de herramientas tecnológicas</td><td style="width:330px"><div class="barra-g g" style="width:100.0%;--d:900"></div></td><td class="m">150,00</td></tr>
+          <tr class="a-izq" style="--d:760"><td class="n">07</td><td>Desarrollo inicial de la aplicación</td><td style="width:330px"><div class="barra-g" style="width:6.7%;--d:960"></div></td><td class="m">10,00</td></tr>
+          <tr class="a-izq" style="--d:820"><td class="n">08</td><td>Encuesta de valoración del prototipo</td><td style="width:330px"><div class="barra-g" style="width:16.7%;--d:1020"></div></td><td class="m">25,00</td></tr>
+          <tr class="a-izq" style="--d:880"><td class="n">09</td><td>Desarrollo final y pruebas</td><td style="width:330px"><div class="barra-g" style="width:6.7%;--d:1080"></div></td><td class="m">10,00</td></tr>
+          <tr class="a-izq" style="--d:940"><td class="n">10</td><td>Encuesta final de uso</td><td style="width:330px"><div class="barra-g" style="width:16.7%;--d:1140"></div></td><td class="m">25,00</td></tr>
+          <tr class="a-izq" style="--d:1000"><td class="n">11</td><td>Video de demostración y guía rápida</td><td style="width:330px"><div class="barra-g" style="width:20.0%;--d:1200"></div></td><td class="m">30,00</td></tr>
+          <tr class="a-izq" style="--d:1060"><td class="n">12</td><td>Prueba final de uso y presentación</td><td style="width:330px"><div class="barra-g" style="width:10.0%;--d:1260"></div></td><td class="m">15,00</td></tr>
+        <tr class="total a-aparece" style="--d:1300"><td></td><td>Presupuesto total del proyecto</td><td></td><td class="m">355,00</td></tr>
+      </table>
+    </div>
   </section>
 
   <!-- 09 DEL PLANO AL 3D -->
   <section class="lamina" data-nombre="Del plano al 3D">
     <div style="position:absolute;left:150px;top:130px">
-      <div class="rotulo a-sube">07 · Del plano al mapa</div>
+      <div class="rotulo a-sube">12 · Del plano al mapa</div>
       <h1 class="titulo m" style="margin-top:10px" data-palabras="150">Del plano de evacuación a la Facultad en 3D.</h1>
     </div>
     <div class="etapa a-sube" style="--d:500;left:150px;top:300px"><div class="cuadro"><img src="media/image3.jpg" alt=""></div><h4><b>1</b> · Foto del plano de evacuación</h4></div>
@@ -313,7 +505,7 @@
   <!-- 10 FUNCIONES -->
   <section class="lamina" data-nombre="La aplicación">
     <div style="position:absolute;left:150px;top:150px">
-      <div class="rotulo a-sube">08 · La aplicación</div>
+      <div class="rotulo a-sube">13 · La aplicación</div>
     </div>
     <div class="telefono a-escala" data-ciclo="2600" data-lista=".funcs li" style="--d:300;left:300px;top:215px;width:398px;height:808px">
       <div class="pantalla">
@@ -348,7 +540,7 @@
   <!-- 11 DEMOSTRACIÓN -->
   <section class="lamina" data-nombre="Demostración">
     <div style="position:absolute;left:150px;top:150px">
-      <div class="rotulo a-sube">09 · Demostración</div>
+      <div class="rotulo a-sube">14 · Demostración</div>
       <h1 class="titulo m" style="margin-top:16px" data-palabras="150">TARIKU en uso.</h1>
     </div>
     <div class="video-yt a-escala" style="--d:400;left:150px;top:330px;width:1100px;height:619px;position:absolute;background:#000;border:1.5px solid var(--tinta)"><iframe src="https://www.youtube-nocookie.com/embed/fwoQIzwcK2A?rel=0&amp;modestbranding=1" title="TARIKU promocional" style="width:100%;height:100%;border:0;display:block" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>
@@ -375,7 +567,7 @@
   <!-- 13 PRIVACIDAD -->
   <section class="lamina" data-nombre="Privacidad" data-comenta="c4" data-comenta-en="3000">
     <div style="position:absolute;left:150px;top:150px">
-      <div class="rotulo a-sube">10 · Privacidad, accesibilidad y sin internet</div>
+      <div class="rotulo a-sube">15 · Privacidad, accesibilidad y sin internet</div>
       <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Cuidar a quien la usa.</h1>
     </div>
     <div class="columna a-sube" style="--d:400;left:150px">
@@ -409,10 +601,40 @@
     </div>
   </section>
 
+  <!-- RESULTADOS ESPERADOS -->
+  <section class="lamina" data-nombre="Resultados esperados">
+    <div style="position:absolute;left:150px;top:150px;width:1620px">
+      <div class="rotulo a-sube">16 · Resultados esperados</div>
+      <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Qué esperábamos lograr.</h1>
+    </div>
+    <div style="position:absolute;left:150px;top:340px;width:700px">
+      <div class="rotulo a-sube" style="--d:400;font-size:16px;color:var(--tenue);margin-bottom:6px">En los beneficiarios</div>
+      <ul class="lista2">
+        <li class="a-sube" style="--d:500">Reconocer con más claridad su destino.</li>
+        <li class="a-sube" style="--d:600">Localizar más aulas sin pedir ayuda a otra persona.</li>
+        <li class="a-sube" style="--d:700">Hacer menos recorridos innecesarios.</li>
+        <li class="a-sube" style="--d:800">Decidir el trayecto con referencias visuales y no ir a un aula equivocada.</li>
+        <li class="a-sube" style="--d:900">Incorporar TARIKU a la consulta habitual del horario.</li>
+      </ul>
+    </div>
+    <div style="position:absolute;left:940px;top:340px;width:830px">
+      <div class="rotulo a-sube" style="--d:600;font-size:16px;color:var(--tenue);margin-bottom:6px">En el curso</div>
+      <table class="tabla">
+        <tr><th>Área</th><th>Producto esperado</th><th>Evidencia</th></tr>
+        <tr class="a-izq" style="--d:700"><td><b>Diagnóstico y planificación</b></td><td>30 encuestas, análisis por ítem, FODA y estrategias.</td><td>Instrumentos, tablas y matriz de decisiones.</td></tr>
+        <tr class="a-izq" style="--d:800"><td><b>Conocimientos técnicos</b></td><td>Catálogo con seis rutas y un prototipo probado.</td><td>Requisitos, fichas de rutas, pruebas y correcciones.</td></tr>
+        <tr class="a-izq" style="--d:900"><td><b>Evaluación y aprendizaje</b></td><td>Comparación con al menos 24 parejas y reflexión del equipo.</td><td>Encuesta final, fichas de recorrido e informe.</td></tr>
+      </table>
+    </div>
+    <figure class="foto a-escala" style="--d:1100;left:150px;top:720px;width:330px;height:230px;rotate:-1.5deg"><img src="media/act/a08-3.jpg" alt=""><figcaption>Valoración · 17 nov</figcaption></figure>
+    <figure class="foto a-escala" style="--d:1200;left:540px;top:730px;width:330px;height:230px;rotate:1.2deg"><img src="media/act/a10-3.jpg" alt=""><figcaption>Encuesta final · 26 nov</figcaption></figure>
+    <div class="ficha a-sube" style="--d:1300;position:absolute;left:940px;top:740px;width:830px"><h4>Cómo se verifica</h4><p style="font-size:22px">Mismos 24 enunciados al inicio y al cierre, código anónimo por estudiante y la misma tarea de localización: sin la app al inicio, con TARIKU al cierre.</p></div>
+  </section>
+
   <!-- 14 EVALUACIÓN -->
   <section class="lamina" data-nombre="Evaluación" data-comenta="c7" data-comenta-en="3000">
     <div style="position:absolute;left:150px;top:150px;width:1000px">
-      <div class="rotulo a-sube">11 · Evaluación</div>
+      <div class="rotulo a-sube">17 · Evaluación · metas del piloto</div>
       <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Medir con las mismas reglas al inicio y al cierre.</h1>
       <p class="parrafo a-sube" style="--d:500;font-size:24px;margin-top:16px;max-width:960px">Mismos 24 enunciados, la misma tarea de localización (sin la app al inicio, con TARIKU al cierre) y rutas de dificultad semejante.</p>
     </div>
@@ -428,22 +650,37 @@
     <p class="a-aparece mono" style="--d:1600;position:absolute;left:150px;top:960px;font-size:16px;letter-spacing:.06em;color:var(--tenue)">Los valores observados se reportan en el informe con sus denominadores, mediana y rango.</p>
   </section>
 
+  <!-- SATISFACCIÓN -->
+  <section class="lamina" data-nombre="Satisfacción">
+    <div style="position:absolute;left:150px;top:150px;width:1100px">
+      <div class="rotulo a-sube">18 · Medición de la satisfacción</div>
+      <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Cuatro aspectos, la misma escala.</h1>
+      <p class="parrafo a-sube" style="--d:500;font-size:23px;margin-top:14px;max-width:1080px">Encuesta final, sesión 10 (26 nov). Cinco opciones de frecuencia: satisfacción alta es responder 4 o 5, sobre las respuestas válidas de cada ítem.</p>
+    </div>
+    <figure class="foto a-escala" style="--d:600;left:1400px;top:110px;width:370px;height:300px;rotate:2deg"><img src="media/act/a10-2.jpg" alt=""><figcaption>Encuesta final · 26 nov</figcaption></figure>
+    <div style="position:absolute;left:150px;top:450px;width:1620px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
+      <div class="aspecto a-sube" style="--d:700"><p>Aspecto 1</p><h3>Claridad de las indicaciones</h3><div class="escala"><i></i><i></i><i></i><i class="al"></i><i class="al"></i></div><p>Alta: 4 o 5</p></div>
+      <div class="aspecto a-sube" style="--d:800"><p>Aspecto 2</p><h3>Referencias fotográficas</h3><div class="escala"><i></i><i></i><i></i><i class="al"></i><i class="al"></i></div><p>Alta: 4 o 5</p></div>
+      <div class="aspecto a-sube" style="--d:900"><p>Aspecto 3</p><h3>Facilidad de uso</h3><div class="escala"><i></i><i></i><i></i><i class="al"></i><i class="al"></i></div><p>Alta: 4 o 5</p></div>
+      <div class="aspecto a-sube" style="--d:1000"><p>Aspecto 4</p><h3>Utilidad para localizar aulas</h3><div class="escala"><i></i><i></i><i></i><i class="al"></i><i class="al"></i></div><p>Alta: 4 o 5</p></div>
+    </div>
+    <div style="position:absolute;left:150px;top:690px;width:1620px">
+      <div class="rotulo a-sube" style="--d:1100;font-size:16px;color:var(--tenue);margin-bottom:4px">Lo que se observó en las pruebas y cómo se respondió</div>
+      <table class="tabla">
+        <tr class="a-izq" style="--d:1200"><td style="width:260px"><b>Búsqueda del destino</b></td><td>Dudas al buscar un código y ubicar el pabellón o el piso.</td><td>Se comprobó la búsqueda por código y la lectura de las pantallas.</td></tr>
+        <tr class="a-izq" style="--d:1300"><td><b>Lectura del recorrido</b></td><td>Dudas al interpretar una indicación o reconocer una referencia.</td><td>Se corrigieron indicaciones y fotos y se revisó el orden de los pasos.</td></tr>
+        <tr class="a-izq" style="--d:1400"><td><b>Uso con material de apoyo</b></td><td>En la prueba final siguieron las rutas con el video y la guía.</td><td>Se registraron dudas y comentarios para la presentación.</td></tr>
+      </table>
+    </div>
+  </section>
+
   <!-- 15 PRESUPUESTO Y SOSTENIBILIDAD -->
-  <section class="lamina" data-nombre="Presupuesto" data-comenta="c6" data-comenta-en="3200">
+  <section class="lamina" data-nombre="Sostenibilidad">
     <div style="position:absolute;left:150px;top:150px">
-      <div class="rotulo a-sube">12 · Presupuesto, sostenibilidad y limitaciones</div>
-      <div style="display:flex;align-items:baseline;gap:26px;margin-top:10px" class="a-sube" style="--d:200">
-        <div class="cifra" style="font-size:150px">S/ <span data-cuenta="355" style="--d:300">355</span>,00</div>
-        <div style="font-size:34px;font-weight:700">en doce sesiones</div>
-      </div>
+      <div class="rotulo a-sube">19 · Sostenibilidad y limitaciones</div>
+      <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Que siga sirviendo después del curso.</h1>
     </div>
-    <div class="gasto">
-      <div style="flex:5;--d:500"></div><div style="flex:20;--d:560"></div><div style="flex:10;--d:620"></div><div style="flex:10;--d:680"></div>
-      <div class="g" style="flex:45;--d:740"><span style="bottom:auto;top:-34px">S5 · Figma · S/ 45</span></div>
-      <div class="g" style="flex:150;--d:800"><span>S6 · Herramientas tecnológicas · S/ 150</span></div>
-      <div style="flex:10;--d:860"></div><div style="flex:25;--d:920"></div><div style="flex:10;--d:980"></div><div style="flex:25;--d:1040"></div><div style="flex:30;--d:1100"></div><div style="flex:15;--d:1160"></div>
-    </div>
-    <div style="position:absolute;left:150px;top:590px;width:760px">
+    <div style="position:absolute;left:150px;top:380px;width:760px">
       <h3 class="a-sube" style="--d:1200;font-size:36px;margin-bottom:10px">Sostenibilidad</h3>
       <ul class="lista2">
         <li class="a-sube" style="--d:1300">Entregar TARIKU, el video y la guía a la Facultad para los ingresantes de 2027-I, sujeto a autorización.</li>
@@ -451,7 +688,7 @@
         <li class="a-sube" style="--d:1500">La orientación presencial se mantiene como alternativa.</li>
       </ul>
     </div>
-    <div style="position:absolute;left:1010px;top:590px;width:760px">
+    <div style="position:absolute;left:1010px;top:380px;width:760px">
       <h3 class="a-sube" style="--d:1300;font-size:36px;margin-bottom:10px">Limitaciones</h3>
       <ul class="lista2">
         <li class="a-sube" style="--d:1400">Periodo breve de uso: la permanencia del beneficio necesita seguimiento.</li>
@@ -459,23 +696,28 @@
         <li class="a-sube" style="--d:1600">La georreferencia y las veredas salen de OpenStreetMap: falta confirmarlas en campo.</li>
       </ul>
     </div>
+    <figure class="foto a-escala" style="--d:1700;left:150px;top:700px;width:420px;height:250px;rotate:-1.2deg"><img src="media/act/a11-3.jpg" alt="" style="object-fit:contain;background:#fff"><figcaption>Guía rápida · sesión 11</figcaption></figure>
+    <figure class="foto a-escala" style="--d:1800;left:640px;top:710px;width:330px;height:250px;rotate:1.4deg"><img src="media/act/a12-4.jpg" alt=""><figcaption>Prueba final · 30 nov</figcaption></figure>
+    <div class="ficha a-sube" style="--d:1900;position:absolute;left:1040px;top:730px;width:730px"><h4>Propuesta para 2027-I</h4><p style="font-size:22px">Responsable de revisión, fecha de comprobación y registro de correcciones: corregir o retirar una ruta hasta verificarla de nuevo.</p></div>
   </section>
 
   <!-- 16 CONCLUSIONES -->
   <section class="lamina oscura" data-nombre="Conclusiones">
     <div style="position:absolute;left:150px;top:150px">
-      <div class="rotulo a-sube" style="color:#e2a0a6">13 · Conclusiones y aprendizajes</div>
+      <div class="rotulo a-sube" style="color:#e2a0a6">20 · Conclusiones y aprendizajes</div>
       <h1 class="titulo m" style="margin-top:16px" data-palabras="150">Lo que logramos y lo que aprendimos.</h1>
     </div>
-    <div style="position:absolute;left:150px;top:380px;width:770px">
+    <div style="position:absolute;left:150px;top:330px;width:770px">
       <div class="rotulo a-sube" style="--d:400;color:#e2a0a6;font-size:17px;margin-bottom:8px">Conclusiones</div>
       <ul class="concl">
-        <li class="a-sube" style="--d:500"><b>01</b>Convertimos los planos de evacuación en una guía: 249 ambientes que se buscan y rutas por pasillos, escaleras y veredas.</li>
-        <li class="a-sube" style="--d:650"><b>02</b>Estudiantes de primer ciclo buscaron su aula y siguieron la ruta con TARIKU, con las mismas reglas de medición del inicio.</li>
-        <li class="a-sube" style="--d:800"><b>03</b>La app, el video y la guía quedan listos para los ingresantes de 2027-I, si la Facultad lo autoriza.</li>
+        <li class="a-sube" style="--d:500"><b>01</b>El problema es concreto: saber el código de un aula no basta para ubicar pabellón, piso y acceso. El mapeo y la consulta a 30 estudiantes orientaron el diseño.</li>
+        <li class="a-sube" style="--d:620"><b>02</b>El prototipo conserva dos formas de buscar: escribir el código o explorar por pabellón y piso, con planta, 3D y ruta en una sola consulta.</li>
+        <li class="a-sube" style="--d:740"><b>03</b>Del bosquejo a Figma y de Figma a Android: los requisitos se vincularon con situaciones observables del campus.</li>
+        <li class="a-sube" style="--d:860"><b>04</b>La responsabilidad social exige rutas vigentes: recoger avisos y verificar cada cambio antes de difundirlo.</li>
+        <li class="a-sube" style="--d:980"><b>05</b>Se completaron las doce actividades. La entrega a la Facultad para 2027-I queda como propuesta de continuidad.</li>
       </ul>
     </div>
-    <div style="position:absolute;left:1000px;top:380px;width:770px">
+    <div style="position:absolute;left:1000px;top:330px;width:770px">
       <div class="rotulo a-sube" style="--d:900;color:#e2a0a6;font-size:17px;margin-bottom:8px">Aprendizajes</div>
       <ul class="concl">
         <li class="a-sube" style="--d:1000"><b>01</b>Diseñar instrumentos de diagnóstico y leer los datos con denominadores válidos.</li>
@@ -485,6 +727,19 @@
     </div>
   </section>
 
+  <!-- DESCÁRGALA -->
+  <section class="lamina" data-nombre="Descárgala">
+    <div class="maqueta" style="left:60px;top:640px;width:900px;height:400px" data-az="-0.8" data-alt="0.5" data-dist="1.9" data-giro="0.1"></div>
+    <div style="position:absolute;left:150px;top:170px;width:760px">
+      <div class="rotulo a-sube">Descárgala</div>
+      <h1 class="titulo" style="margin:22px 0 26px" data-palabras="150">Escanea y llega a tu aula.</h1>
+      <p class="parrafo a-sube" style="--d:600;font-size:28px">TARIKU para Android, gratis. Todo en la página del proyecto.</p>
+      <div class="pastilla a-escala" style="--d:900;margin-top:40px">tariku.aurx.pro</div>
+    </div>
+    <div class="qr-grande a-escala" style="--d:500;position:absolute;left:1170px;top:200px;width:520px;height:520px;padding:34px"><svg width="100%" height="100%" version="1.1" viewBox="0 0 25 25" xmlns="http://www.w3.org/2000/svg"><path shape-rendering="crispEdges" d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM8,0H9V1H8zM10,0H11V1H10zM11,0H12V1H11zM12,0H13V1H12zM13,0H14V1H13zM18,0H19V1H18zM19,0H20V1H19zM20,0H21V1H20zM21,0H22V1H21zM22,0H23V1H22zM23,0H24V1H23zM24,0H25V1H24zM0,1H1V2H0zM6,1H7V2H6zM8,1H9V2H8zM10,1H11V2H10zM14,1H15V2H14zM16,1H17V2H16zM18,1H19V2H18zM24,1H25V2H24zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM8,2H9V3H8zM9,2H10V3H9zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM18,2H19V3H18zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM24,2H25V3H24zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM9,3H10V4H9zM11,3H12V4H11zM13,3H14V4H13zM18,3H19V4H18zM20,3H21V4H20zM21,3H22V4H21zM22,3H23V4H22zM24,3H25V4H24zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM9,4H10V5H9zM10,4H11V5H10zM11,4H12V5H11zM13,4H14V5H13zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM24,4H25V5H24zM0,5H1V6H0zM6,5H7V6H6zM10,5H11V6H10zM11,5H12V6H11zM18,5H19V6H18zM24,5H25V6H24zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM24,6H25V7H24zM10,7H11V8H10zM13,7H14V8H13zM14,7H15V8H14zM0,8H1V9H0zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM9,8H10V9H9zM15,8H16V9H15zM16,8H17V9H16zM17,8H18V9H17zM20,8H21V9H20zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM1,9H2V10H1zM3,9H4V10H3zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM2,10H3V11H2zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM9,10H10V11H9zM13,10H14V11H13zM15,10H16V11H15zM17,10H18V11H17zM18,10H19V11H18zM20,10H21V11H20zM21,10H22V11H21zM24,10H25V11H24zM1,11H2V12H1zM4,11H5V12H4zM7,11H8V12H7zM8,11H9V12H8zM11,11H12V12H11zM12,11H13V12H12zM15,11H16V12H15zM18,11H19V12H18zM19,11H20V12H19zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM0,12H1V13H0zM1,12H2V13H1zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM16,12H17V13H16zM18,12H19V13H18zM24,12H25V13H24zM0,13H1V14H0zM3,13H4V14H3zM10,13H11V14H10zM13,13H14V14H13zM15,13H16V14H15zM17,13H18V14H17zM20,13H21V14H20zM23,13H24V14H23zM0,14H1V15H0zM1,14H2V15H1zM2,14H3V15H2zM4,14H5V15H4zM5,14H6V15H5zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM10,14H11V15H10zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM15,14H16V15H15zM18,14H19V15H18zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM23,14H24V15H23zM24,14H25V15H24zM0,15H1V16H0zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM9,15H10V16H9zM10,15H11V16H10zM11,15H12V16H11zM14,15H15V16H14zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM24,15H25V16H24zM0,16H1V17H0zM2,16H3V17H2zM5,16H6V17H5zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM10,16H11V17H10zM13,16H14V17H13zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM8,17H9V18H8zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM0,18H1V19H0zM1,18H2V19H1zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM11,18H12V19H11zM14,18H15V19H14zM16,18H17V19H16zM18,18H19V19H18zM20,18H21V19H20zM24,18H25V19H24zM0,19H1V20H0zM6,19H7V20H6zM8,19H9V20H8zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM20,19H21V20H20zM23,19H24V20H23zM0,20H1V21H0zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM6,20H7V21H6zM8,20H9V21H8zM10,20H11V21H10zM12,20H13V21H12zM14,20H15V21H14zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM23,20H24V21H23zM24,20H25V21H24zM0,21H1V22H0zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM6,21H7V22H6zM8,21H9V22H8zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM17,21H18V22H17zM18,21H19V22H18zM23,21H24V22H23zM24,21H25V22H24zM0,22H1V23H0zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM6,22H7V23H6zM9,22H10V23H9zM10,22H11V23H10zM12,22H13V23H12zM13,22H14V23H13zM15,22H16V23H15zM16,22H17V23H16zM17,22H18V23H17zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM0,23H1V24H0zM6,23H7V24H6zM9,23H10V24H9zM14,23H15V24H14zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM22,23H23V24H22zM23,23H24V24H23zM24,23H25V24H24zM0,24H1V25H0zM1,24H2V25H1zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM10,24H11V25H10zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM18,24H19V25H18zM21,24H22V25H21zM24,24H25V25H24z" id="qr-path" fill="#15120F" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+    <div class="personaje a-sube" data-pose="celebra" data-alto="200" style="--d:1100;position:absolute;left:1000px;top:560px"></div><div class="rotulo a-aparece" style="--d:1000;position:absolute;left:1170px;top:770px;width:520px;text-align:center;font-size:20px">Escanea con la cámara</div>
+  </section>
+
   <!-- 17 GRACIAS -->
   <section class="lamina" data-nombre="Gracias" data-comenta="c8" data-comenta-en="2400" data-comenta-pj=".personaje" data-comenta-pose="celebra">
     <div class="maqueta" style="left:960px;top:120px;width:920px;height:680px" data-az="-0.6" data-alt="0.5" data-dist="2.3" data-giro="0.1"></div>
@@ -492,7 +747,7 @@
       <div class="rotulo a-sube">Tariy · encontrar, en quechua</div>
       <h1 class="titulo g" style="margin:24px 0 30px" data-palabras="200">Gracias.</h1>
       <p class="parrafo a-sube" style="--d:600;color:var(--tinta);font-size:38px;font-weight:700;line-height:1.2">Nadie debería perderse en su primer día.</p>
-      <div class="pastilla a-escala" style="--d:900;margin-top:40px">TARIKU <span class="mono" style="font-weight:400;font-size:22px;opacity:.85">Android · Windows</span></div>
+      <div class="pastilla a-escala" style="--d:900;margin-top:40px">TARIKU <span class="mono" style="font-weight:400;font-size:22px;opacity:.85">Android · tariku.aurx.pro</span></div>
     </div>
     <div class="personaje a-sube" data-pose="celebra" data-alto="230" style="--d:1100;position:absolute;left:1440px;top:720px"></div>
     <figure class="foto a-escala" style="--d:1300;left:150px;top:760px;width:520px;height:250px;rotate:-1.5deg"><img src="media/fotos/ingresantes-grupo.jpg" alt=""><figcaption>Prueba con primer ciclo</figcaption></figure>
@@ -514,6 +769,8 @@
 <script src="personaje.js"></script>
 <script src="presentacion.js"></script>
 <script src="comentarios.js"></script>
+<script src="actividades.js"></script>
+<script src="cronograma.js"></script>
 <script type="module" src="maqueta.js"></script>
 </body>
 </html>

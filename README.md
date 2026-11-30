@@ -4,7 +4,7 @@ Diapositivas en HTML, CSS y JavaScript con animaciones de entrada, transición d
 Facultad (three.js, local en `vendor/`), el personaje animado y los videos del promocional y del documental.
 
 ## En línea
-- https://rsu.aurx.pro (GitHub Pages, repositorio `Alexito-Hub/tariku-rsu`). Se arma con `python publicar.py`, que
+- https://rsu.aurx.pro (GitHub Pages, repositorio `Auralix-Studio/tariku-rsu`). Se arma con `python publicar.py`, que
   copia esta carpeta a `../../tariku-rsu-web` con el promocional y el documental desde YouTube
   (enlaces en `publicar.json`).
 

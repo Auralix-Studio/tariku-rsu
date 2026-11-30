@@ -162,6 +162,12 @@
     setTimeout(() => { barrido.classList.remove('va'); ocupado = false; }, 1350);
   }
 
+  // Una lámina puede usar la pulsación por dentro (el cronograma abre la ficha de cada sesión antes de seguir).
+  function avanzar(dir) {
+    if (!ocupado && window.pasoInterno?.(laminas[actual], dir)) return;
+    ir(actual + dir);
+  }
+
   window.Presentacion = { siguiente: () => ir(actual + 1) };
 
   function videoActivo() { return laminas[actual]?.querySelector('video'); }
@@ -190,8 +196,8 @@
 
   addEventListener('keydown', (e) => {
     const k = e.key;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); ir(actual + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); ir(actual - 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); avanzar(1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); avanzar(-1); }
     else if (k === 'Home') ir(0);
     else if (k === 'End') ir(total - 1);
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
@@ -201,8 +207,8 @@
     }
   });
   escenario.addEventListener('click', (e) => {
-    if (e.target.closest('a, button, .video, .maqueta')) return;
-    ir(e.clientX > innerWidth * 0.25 ? actual + 1 : actual - 1);
+    if (e.target.closest('a, button, .video, .maqueta, .parada, .act-panel, .act-velo')) return;
+    avanzar(e.clientX > innerWidth * 0.25 ? 1 : -1);
   });
   // El cursor se esconde tras dos segundos quieto.
   let quieto;
